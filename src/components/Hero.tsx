@@ -1,4 +1,4 @@
-import { GITHUB_URL, RELEASES_URL } from "../links";
+import { RELEASES_URL } from "../links";
 
 export default function Hero() {
   return (
@@ -26,14 +26,6 @@ export default function Hero() {
               className="w-full rounded-xl bg-zinc-100 px-5 py-3 text-center font-medium text-zinc-900 transition hover:bg-white sm:w-auto"
             >
               Download for macOS
-            </a>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="w-full rounded-xl border border-white/15 px-5 py-3 text-center font-medium text-zinc-200 transition hover:border-white/30 hover:bg-white/5 sm:w-auto"
-            >
-              View source
             </a>
           </div>
           <p className="mt-4 text-xs text-zinc-500">
