@@ -43,16 +43,6 @@ export default function Snippets() {
             </table>
           </div>
         </div>
-        <div className="mt-4 rounded-2xl border border-white/5 bg-white/[0.03] p-6">
-          <h3 className="text-[15px] font-semibold text-zinc-100">The hyper key</h3>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-            Caps Lock becomes ⌃⌥⇧⌘ — hold it as a modifier and bind conflict-free hotkeys to your
-            commands and shortcuts. Combos render as <span className="font-mono text-xs">✦K</span>{" "}
-            in the command list and the launcher, and you can record them directly by holding Caps
-            Lock. While enabled, Caps Lock is remapped at the driver level, so the lock state and
-            LED stay off; it reverts when the hyper key is disabled or Chum quits.
-          </p>
-        </div>
       </div>
     </section>
   );
