@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: replace with the real deploy domain
+Sitemap: https://chum.example.com/sitemap.xml

@@ -10,6 +10,7 @@ import HyperKey from "./components/HyperKey";
 import AIChat from "./components/AIChat";
 import Extras from "./components/Extras";
 import Requirements from "./components/Requirements";
+import FAQ from "./components/FAQ";
 import Footer from "./components/Footer";
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
         <HyperKey />
         <AIChat />
         <Extras />
+        <FAQ />
         <Requirements />
       </main>
       <Footer />

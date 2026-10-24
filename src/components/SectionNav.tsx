@@ -9,6 +9,7 @@ const sections = [
   { id: "hyperkey", label: "Hyper key" },
   { id: "ai-chat", label: "AI Chat" },
   { id: "extras", label: "More" },
+  { id: "faq", label: "FAQ" },
 ];
 
 export default function SectionNav() {
