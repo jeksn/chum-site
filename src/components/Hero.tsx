@@ -1,4 +1,3 @@
-import LauncherMock from "./LauncherMock";
 import { GITHUB_URL, RELEASES_URL } from "../links";
 
 export default function Hero() {
@@ -40,9 +39,6 @@ export default function Hero() {
           <p className="mt-4 text-xs text-zinc-500">
             macOS 13 Ventura or later · Free · In-app updates
           </p>
-        </div>
-        <div className="mx-auto mt-16 max-w-xl">
-          <LauncherMock />
         </div>
       </div>
     </section>
