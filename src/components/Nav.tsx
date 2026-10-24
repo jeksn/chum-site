@@ -9,12 +9,6 @@ export default function Nav() {
           <span className="text-[15px] font-semibold tracking-tight">Chum</span>
         </a>
         <nav className="flex items-center gap-6 text-sm text-zinc-400">
-          <a href="#features" className="transition hover:text-zinc-100">
-            Features
-          </a>
-          <a href="#windows" className="hidden transition hover:text-zinc-100 sm:inline">
-            Window management
-          </a>
           <a
             href={GITHUB_URL}
             className="transition hover:text-zinc-100"
