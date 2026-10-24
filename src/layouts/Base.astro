@@ -1,0 +1,130 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import SectionNav from "../components/SectionNav.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/app-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#09090b" />
+    <!-- TODO: replace https://chum.example.com with the real deploy domain -->
+    <link rel="canonical" href="https://chum.example.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chum" />
+    <meta property="og:url" content="https://chum.example.com/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description"
+      content="Press one hotkey and type. Apps, window management, clipboard history, snippets, and a calculator — in one native menu-bar app. Free, no account."
+    />
+    <meta property="og:image" content="https://chum.example.com/app-icon.png" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description"
+      content="A free, native Spotlight replacement for macOS. One hotkey searches everything — apps, window commands, clipboard history, snippets, and math."
+    />
+    <meta name="twitter:image" content="https://chum.example.com/app-icon.png" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Chum",
+      "description": "A free, native Spotlight replacement for macOS. One hotkey searches installed apps, window commands, clipboard history, snippets, and quick calculations at once, and acts on the top result.",
+      "url": "https://chum.example.com/",
+      "image": "https://chum.example.com/app-icon.png",
+      "operatingSystem": "macOS 13 or later",
+      "applicationCategory": "UtilitiesApplication",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Person", "name": "jeksn", "url": "https://github.com/jeksn" },
+      "downloadUrl": "https://github.com/jeksn/chum/releases/latest",
+      "featureList": [
+        "Spotlight-style launcher for apps, window commands, clipboard history, snippets, and math",
+        "27 built-in window management commands with global hotkeys",
+        "Clipboard history with pinned items and full-content search",
+        "System-wide text snippets with template variables",
+        "Caps Lock hyper key (⌃⌥⇧⌘)",
+        "Scratchpad, Text Transformer, Color Picker, and BYOK AI Chat tools",
+      ],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    })} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Chum free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Chum is free, with no account and no subscription. All updates are included, delivered by the in-app updater from GitHub Releases.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "What macOS versions does Chum support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS 13 Ventura or later. It's a native SwiftUI menu-bar app with no Dock icon.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "How is Chum different from Spotlight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One search bar holds everything: installed apps, window commands, clipboard history, snippets, shortcuts, and math — and it acts on the top result. Window management with 27 built-in commands, a calculator, and a hyper key are all built in, ready out of the box.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "What permissions does Chum need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Accessibility — window control on macOS requires it, prompted on first launch. Snippet expansion and the hyper key additionally need Input Monitoring, prompted on first enable.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "Does my data leave my Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Clipboard history, snippets, notes, and commands are stored in local JSON files. AI Chat is BYOK — requests go straight from your Mac to your chosen provider using your own API key. The only network call the launcher itself makes is a once-a-day currency-rate fetch from the ECB.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install or update Chum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download the DMG from GitHub Releases and drag Chum to Applications. Updates install in-app: check Settings → General → Check for Updates, or search for it in the launcher.",
+          },
+        },
+      ],
+    })} />
+  </head>
+  <body>
+    <Nav />
+    <SectionNav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

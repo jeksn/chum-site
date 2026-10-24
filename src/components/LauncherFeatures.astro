@@ -1,3 +1,4 @@
+---
 const features = [
   {
     title: "App launching",
@@ -28,31 +29,27 @@ const features = [
     body: "Pick a color from anywhere on screen, keep a saved palette, and copy it as hex, RGB, or HSL right from the launcher.",
   },
 ];
+---
 
-export default function LauncherFeatures() {
-  return (
-    <section id="features" className="border-t border-white/5 px-6 py-20">
-      <div className="mx-auto max-w-5xl">
-        <p className="text-sm font-medium tracking-wide text-blue-400 uppercase">The launcher</p>
-        <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          Press the hotkey and type
-        </h2>
-        <p className="mt-4 max-w-2xl text-zinc-400">
-          Results appear grouped by section as you type. Return picks the top result, ↑↓ walk the
-          list, Esc closes, and ⌘, opens Settings from anywhere in the launcher.
-        </p>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => (
-            <div
-              key={f.title}
-              className="rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition hover:border-white/10"
-            >
-              <h3 className="text-[15px] font-semibold text-zinc-100">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{f.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+<section id="features" class="border-t border-white/5 px-6 py-20">
+  <div class="mx-auto max-w-5xl">
+    <p class="text-sm font-medium tracking-wide text-blue-400 uppercase">The launcher</p>
+    <h2 class="mt-2 max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      Press the hotkey and type
+    </h2>
+    <p class="mt-4 max-w-2xl text-zinc-400">
+      Results appear grouped by section as you type. Return picks the top result, ↑↓ walk the
+      list, Esc closes, and ⌘, opens Settings from anywhere in the launcher.
+    </p>
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((f) => (
+          <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition hover:border-white/10">
+            <h3 class="text-[15px] font-semibold text-zinc-100">{f.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">{f.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

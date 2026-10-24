@@ -1,0 +1,95 @@
+---
+const tileClass = (name: string) => {
+  const base = "h-10 rounded-[4px] bg-blue-500/70";
+  switch (name) {
+    case "Left Half":
+      return `${base} w-[48%] self-start ml-[2%]`;
+    case "Right Half":
+      return `${base} w-[48%] self-end mr-[2%]`;
+    case "Top Left":
+      return `${base} w-[48%] self-start mt-[2%] ml-[2%]`;
+    case "Bottom Right":
+      return `${base} w-[48%] self-end mb-[2%] mr-[2%]`;
+    case "First Third":
+      return `${base} w-[30%]`;
+    case "Center Sixth":
+      return "h-6 w-[30%] rounded-[4px] bg-blue-500/70";
+    default:
+      return `${base} w-[92%]`;
+  }
+};
+
+const commands = [
+  "Left Half",
+  "Right Half",
+  "Top Left",
+  "Bottom Right",
+  "First Third",
+  "Center Sixth",
+  "Maximize",
+];
+
+const features = [
+  {
+    title: "27 built-in commands",
+    body: "Halves, corner quarters, column fourths, thirds, sixths, Maximize / Maximize Height / Maximize Width, Reasonable Size — all editable, hideable, deletable, and restorable.",
+  },
+  {
+    title: "Custom commands",
+    body: "Size in % of the display or absolute points, a two-axis anchor (pin left/center/right and top/center/bottom independently), and X/Y offsets with negative values.",
+  },
+  {
+    title: "Global hotkeys",
+    body: "A recorded hotkey per command, plus action hotkeys: Center, Move Left/Right/Up/Down, and Next Display, which moves the focused window over preserving its relative position and size.",
+  },
+  {
+    title: "Next Window hotkey",
+    body: "Cycle through the front app's windows via Accessibility — independent of the system \"Move focus to next window\" shortcut.",
+  },
+  {
+    title: "Restore",
+    body: "Undo the last window change, per window.",
+  },
+  {
+    title: "Menu bar pinning & edge gap",
+    body: "Choose exactly which commands and shortcuts appear in the menu bar, and keep windows off the screen edges with Small, Medium, Large, or Extra Large gap presets.",
+  },
+];
+---
+
+<section id="windows" class="border-t border-white/5 px-6 py-20">
+  <div class="mx-auto max-w-5xl">
+    <p class="text-sm font-medium tracking-wide text-blue-400 uppercase">Window management</p>
+    <h2 class="mt-2 max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      The same launcher runs your window layouts
+    </h2>
+    <p class="mt-4 max-w-2xl text-zinc-400">
+      Trigger commands from the launcher, a global hotkey, the menu bar, or the chum:// URL scheme
+      from scripts, shells, and other apps.
+    </p>
+    <div class="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_1.4fr]">
+      <div class="grid grid-cols-2 gap-2">
+        {
+          commands.map((name) => (
+            <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3 transition hover:border-white/20">
+              <div class="flex h-16 items-center justify-center rounded-lg bg-zinc-800">
+                <div class={tileClass(name)}></div>
+              </div>
+              <p class="mt-2 text-center text-xs text-zinc-400">{name}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          features.map((f) => (
+            <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-5">
+              <h3 class="text-sm font-semibold text-zinc-100">{f.title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">{f.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

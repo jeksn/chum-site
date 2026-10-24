@@ -1,0 +1,62 @@
+---
+const sections = [
+  { id: "why", label: "Why" },
+  { id: "features", label: "Launcher" },
+  { id: "clipboard", label: "Clipboard" },
+  { id: "windows", label: "Windows" },
+  { id: "snippets", label: "Snippets" },
+  { id: "hyperkey", label: "Hyper key" },
+  { id: "ai-chat", label: "AI Chat" },
+  { id: "extras", label: "More" },
+  { id: "faq", label: "FAQ" },
+];
+---
+
+<nav
+  aria-label="Sections"
+  class="fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 flex-col gap-4 lg:flex"
+  data-section-nav
+>
+  {
+    sections.map(({ id, label }) => (
+      <a href={`#${id}`} class="group flex items-center justify-end gap-3" data-target={id}>
+        <span class="text-xs text-zinc-400 opacity-0 transition group-hover:opacity-100">
+          {label}
+        </span>
+        <span class="dot h-1.5 w-1.5 rounded-full bg-zinc-600 transition group-hover:bg-zinc-400" />
+      </a>
+    ))
+  }
+</nav>
+
+<script>
+  const links = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-section-nav] a[data-target]"),
+  );
+
+  const setActive = (id: string) => {
+    for (const link of links) {
+      const dot = link.querySelector<HTMLElement>(".dot");
+      if (!dot) continue;
+      const active = link.dataset.target === id;
+      dot.classList.toggle("bg-blue-400", active);
+      dot.classList.toggle("scale-150", active);
+      dot.classList.toggle("bg-zinc-600", !active);
+      link.setAttribute("aria-current", active ? "true" : "false");
+    }
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      }
+    },
+    { rootMargin: "-30% 0px -60% 0px" },
+  );
+
+  for (const link of links) {
+    const el = link.dataset.target && document.getElementById(link.dataset.target);
+    if (el) observer.observe(el);
+  }
+</script>

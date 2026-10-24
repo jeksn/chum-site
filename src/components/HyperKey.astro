@@ -1,0 +1,50 @@
+---
+const points = [
+  {
+    title: "Conflict-free hotkeys",
+    body: "Hold Caps Lock while recording a command or shortcut hotkey and it registers as ⌃⌥⇧⌘+key. Every binding gets a four-modifier combo apps never claim.",
+  },
+  {
+    title: "Shown as ✦K",
+    body: "Hyper combos render as ✦K in the command list, the launcher, and Chum's shortcut recorder.",
+  },
+  {
+    title: "No lock, no LED",
+    body: "Caps Lock is remapped at the driver level, so the lock state and LED stay off and a lone tap does nothing. It reverts when the hyper key is disabled or Chum quits.",
+  },
+];
+---
+
+<section id="hyperkey" class="border-t border-white/5 px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <div class="mx-auto max-w-2xl text-center">
+      <span
+        aria-hidden="true"
+        class="inline-block bg-gradient-to-b from-blue-300 to-blue-600 bg-clip-text text-[96px] leading-none font-light text-transparent drop-shadow-[0_0_40px_rgba(96,165,250,0.35)]"
+      >
+        ✦
+      </span>
+      <h2 class="mt-8 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        The hyper key
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-pretty text-zinc-400">
+        Caps Lock becomes <span class="font-mono text-base text-zinc-200">⌃⌥⇧⌘</span> — a modifier
+        no other app uses — so your hotkeys never conflict.
+      </p>
+    </div>
+    <div class="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-3">
+      {
+        points.map((p) => (
+          <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-6">
+            <h3 class="text-[15px] font-semibold text-zinc-100">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-zinc-500">
+      Requires Accessibility and Input Monitoring permissions. Quit other Caps Lock remappers
+      (e.g. Hyperkey.app) first — two active remappers on the same key conflict.
+    </p>
+  </div>
+</section>

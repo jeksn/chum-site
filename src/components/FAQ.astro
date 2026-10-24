@@ -1,3 +1,4 @@
+---
 const faqs = [
   {
     q: "Is Chum free?",
@@ -24,23 +25,22 @@ const faqs = [
     a: "Download the DMG from GitHub Releases and drag Chum to Applications. Updates install in-app: check Settings → General → Check for Updates, or search for it in the launcher.",
   },
 ];
+---
 
-export default function FAQ() {
-  return (
-    <section id="faq" className="border-t border-white/5 px-6 py-20">
-      <div className="mx-auto max-w-3xl">
-        <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          Frequently asked questions
-        </h2>
-        <div className="mt-10 divide-y divide-white/5">
-          {faqs.map((f) => (
-            <div key={f.q} className="py-5">
-              <h3 className="text-[15px] font-semibold text-zinc-100">{f.q}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{f.a}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+<section id="faq" class="border-t border-white/5 px-6 py-20">
+  <div class="mx-auto max-w-3xl">
+    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      Frequently asked questions
+    </h2>
+    <div class="mt-10 divide-y divide-white/5">
+      {
+        faqs.map((f) => (
+          <div class="py-5">
+            <h3 class="text-[15px] font-semibold text-zinc-100">{f.q}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">{f.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
