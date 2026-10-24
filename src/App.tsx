@@ -1,4 +1,5 @@
 import Nav from "./components/Nav";
+import SectionNav from "./components/SectionNav";
 import Hero from "./components/Hero";
 import WhySpotlight from "./components/WhySpotlight";
 import LauncherFeatures from "./components/LauncherFeatures";
@@ -15,6 +16,7 @@ export default function App() {
   return (
     <>
       <Nav />
+      <SectionNav />
       <main>
         <Hero />
         <WhySpotlight />

@@ -27,7 +27,7 @@ const extras = [
 
 export default function Extras() {
   return (
-    <section className="border-t border-white/5 px-6 py-20">
+    <section id="extras" className="border-t border-white/5 px-6 py-20">
       <div className="mx-auto max-w-5xl">
         <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
           And the rest
