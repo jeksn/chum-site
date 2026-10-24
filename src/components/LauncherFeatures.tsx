@@ -8,10 +8,6 @@ const features = [
     body: "Type math (2^10*2), unit conversions (5 km to miles, 72 f), or currency (10 usd to eur) — the result appears above all other results, and Return copies it. ECB daily rates, cached on disk, works offline.",
   },
   {
-    title: "Clipboard history",
-    body: "Every copy is captured (100 by default). Search matches the full content of each item, and selecting pastes straight into the frontmost app. A dedicated hotkey opens the launcher on the Clipboard tab.",
-  },
-  {
     title: "Snippets",
     body: "The Snippets tab lists your snippets; select one to copy the resolved text, template variables filled in.",
   },
@@ -26,10 +22,6 @@ const features = [
   {
     title: "Text Transformer",
     body: "Select text in any app, open the tool, and pick a case transformation — UPPERCASE, camelCase, snake_case, and seven more — with a live preview. Return replaces the selection. Your clipboard is borrowed for a moment and restored; nothing lands in history.",
-  },
-  {
-    title: "AI Chat",
-    body: "A minimal BYOK chat: pick a provider (OpenAI, Anthropic, Google, Mistral, OpenRouter), store the API key locally on your Mac, and chat from the launcher. Requests go straight from your Mac to the provider.",
   },
   {
     title: "Color Picker",
