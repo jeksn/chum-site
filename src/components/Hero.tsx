@@ -1,23 +1,16 @@
 import LauncherMock from "./LauncherMock";
 import { GITHUB_URL, RELEASES_URL } from "../links";
 
-const badges = ["Free", "No account", "macOS 13+", "Native Swift"];
-
 export default function Hero() {
   return (
     <section id="top" className="px-6 pt-32 pb-20 sm:pt-40">
       <div className="mx-auto max-w-5xl">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="mb-6 flex flex-wrap items-center justify-center gap-2">
-            {badges.map((b) => (
-              <span
-                key={b}
-                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-400"
-              >
-                {b}
-              </span>
-            ))}
-          </div>
+          <img
+            src="/app-icon.png"
+            alt="Chum app icon"
+            className="mx-auto mb-10 h-28 w-28 rounded-[26px] shadow-2xl shadow-black/60 ring-1 ring-white/10"
+          />
           <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             One hotkey. Everything.
           </h1>

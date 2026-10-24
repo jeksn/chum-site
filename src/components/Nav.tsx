@@ -5,7 +5,7 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-zinc-950/70 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
         <a href="#top" className="flex items-center gap-2.5">
-          <img src="/app-icon.png" alt="Chum app icon" className="h-6 w-6 rounded-[6px]" />
+          <img src="/app-icon.png" alt="Chum app icon" className="h-7 w-7 rounded-[7px]" />
           <span className="text-[15px] font-semibold tracking-tight">Chum</span>
         </a>
         <nav className="flex items-center gap-6 text-sm text-zinc-400">
